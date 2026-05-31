@@ -1,0 +1,1098 @@
+:root {
+  --bg-dark: #070a13;
+  --bg-grid: rgba(0, 240, 255, 0.02);
+  --panel-bg: rgba(11, 18, 33, 0.8);
+  --panel-border: rgba(0, 240, 255, 0.15);
+  --panel-border-hover: rgba(0, 240, 255, 0.4);
+  --panel-glow: rgba(0, 240, 255, 0.05);
+  
+  --text-primary: #f1f5f9;
+  --text-muted: #64748b;
+  --text-cyan: #00f0ff;
+  --text-amber: #ff9f1c;
+  --text-green: #10b981;
+  --text-red: #f43f5e;
+
+  --font-heading: 'Outfit', sans-serif;
+  --font-terminal: 'Orbitron', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  
+  --shadow-neon: 0 0 15px rgba(0, 240, 255, 0.15);
+  --shadow-neon-strong: 0 0 25px rgba(0, 240, 255, 0.35);
+  --transition-speed: 0.25s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: 
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(var(--bg-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Scanline animation overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 99999;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-cyan);
+  box-shadow: 0 0 8px var(--text-cyan);
+}
+
+/* Core Layout Shell */
+.terminal-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Glowing background orb decorations */
+.glow-border {
+  position: absolute;
+  top: -10%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Terminal Header */
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 24px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-neon);
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.brand-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.radar-ping {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.ping-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--text-cyan);
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  opacity: 0.75;
+}
+
+.ping-core {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-cyan);
+  box-shadow: 0 0 8px var(--text-cyan);
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.brand-title {
+  font-family: var(--font-terminal);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.telemetry-bar {
+  display: flex;
+  gap: 24px;
+}
+
+.telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.telemetry-item .label {
+  color: var(--text-muted);
+}
+
+.telemetry-item .value {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cyan-text { color: var(--text-cyan); text-shadow: 0 0 5px rgba(0,240,255,0.3); }
+.green-text { color: var(--text-green); }
+.status-ok {
+  color: var(--text-green);
+  position: relative;
+  padding-left: 12px;
+}
+.status-ok::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 4px;
+  width: 6px; height: 6px;
+  background: var(--text-green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--text-green);
+}
+.status-err {
+  color: var(--text-amber);
+}
+
+/* Dashboard Workspace Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.5fr) minmax(0, 5.5fr);
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.control-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-neon);
+  backdrop-filter: blur(12px);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.control-panel:hover {
+  border-color: var(--panel-border-hover);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+.panel-index {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.panel-header h2 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* Route Selector / Airport Inputs */
+.route-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.airport-field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.airport-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.airport-input {
+  background: rgba(9, 14, 26, 0.6);
+  border: 1px solid var(--panel-border);
+  color: #fff;
+  font-family: var(--font-terminal);
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  height: 64px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.airport-input:focus {
+  border-color: var(--text-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  outline: none;
+}
+
+.route-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding-top: 18px;
+}
+
+.route-divider .line {
+  width: 1px;
+  height: 15px;
+  background: var(--panel-border);
+}
+
+.route-divider .plane-icon {
+  color: var(--text-cyan);
+  font-size: 16px;
+  transform: rotate(90deg);
+  margin: 4px 0;
+  text-shadow: 0 0 8px var(--text-cyan);
+}
+
+/* Preset Airport Tags */
+.presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.preset-tag {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-tag:hover {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.3);
+  color: var(--text-cyan);
+}
+
+.preset-tag.active {
+  background: rgba(0, 240, 255, 0.15);
+  border-color: var(--text-cyan);
+  color: var(--text-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+
+/* Parameters Grid */
+.params-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select {
+  background: rgba(9, 14, 26, 0.6);
+  border: 1px solid var(--panel-border);
+  color: #fff;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: all var(--transition-speed);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--text-cyan);
+  outline: none;
+  box-shadow: 0 0 8px rgba(0,240,255,0.15);
+}
+
+/* Custom Checkbox Toggle */
+.options-bar {
+  margin-bottom: 24px;
+}
+
+.glow-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.glow-checkbox input {
+  display: none;
+}
+
+.checkbox-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 4px;
+  background: rgba(9,14,26,0.6);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.glow-checkbox:hover .checkbox-box {
+  border-color: var(--text-cyan);
+}
+
+.glow-checkbox input:checked + .checkbox-box {
+  background: var(--text-cyan);
+  border-color: var(--text-cyan);
+  box-shadow: 0 0 8px var(--text-cyan);
+}
+
+.glow-checkbox input:checked + .checkbox-box::after {
+  content: "✓";
+  position: absolute;
+  top: -2px; left: 3px;
+  color: var(--bg-dark);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.checkbox-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* Glow Buttons */
+.glow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(0, 240, 255, 0.05) 100%);
+  border: 1px solid var(--text-cyan);
+  border-radius: 6px;
+  color: var(--text-cyan);
+  font-family: var(--font-terminal);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+  transition: all var(--transition-speed) ease;
+}
+
+.glow-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.3) 0%, rgba(0, 240, 255, 0.1) 100%);
+  box-shadow: var(--shadow-neon-strong);
+  text-shadow: 0 0 8px #fff;
+  transform: translateY(-1px);
+}
+
+.glow-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-scanline {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.glow-btn:hover .btn-scanline {
+  left: 150%;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 5;
+}
+
+/* Radar Illustration Box */
+.radar-widget {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  margin-bottom: 20px;
+  background: #02050c;
+}
+
+.radar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  filter: saturate(1.2) hue-rotate(-10deg);
+}
+
+.radar-grid-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle, transparent 35%, rgba(2, 5, 12, 0.85) 90%);
+}
+
+.radar-sweep {
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, rgba(0, 240, 255, 0.15) 0deg, transparent 90deg, transparent 360deg);
+  animation: sweep 4s linear infinite;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Chat Input Styling */
+.chat-terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.chat-terminal textarea {
+  width: 100%;
+  min-height: 95px;
+  background: rgba(9, 14, 26, 0.75);
+  border: 1px solid var(--panel-border);
+  color: #fff;
+  border-radius: 6px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  transition: border-color var(--transition-speed);
+}
+
+.chat-terminal textarea:focus {
+  border-color: var(--text-cyan);
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+}
+
+.btn-chat {
+  background: linear-gradient(135deg, rgba(255, 159, 28, 0.15) 0%, rgba(255, 159, 28, 0.05) 100%);
+  border-color: var(--text-amber);
+  color: var(--text-amber);
+  box-shadow: 0 0 10px rgba(255, 159, 28, 0.08);
+}
+
+.btn-chat:hover {
+  background: linear-gradient(135deg, rgba(255, 159, 28, 0.3) 0%, rgba(255, 159, 28, 0.1) 100%);
+  box-shadow: 0 0 25px rgba(255, 159, 28, 0.35);
+  color: var(--text-amber);
+}
+
+/* Console Output window */
+.agent-console {
+  background: #03060d;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.03);
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.console-header span[class^="dot-"] {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.console-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: 6px;
+  letter-spacing: 1px;
+}
+
+.console-body {
+  padding: 14px;
+  min-height: 140px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.console-body p {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a1b0cb;
+  white-space: pre-wrap;
+}
+
+/* Alert Boxes */
+.alert-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.error-alert {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid var(--text-red);
+  color: #fda4af;
+}
+
+/* Flight Results Board */
+.results-board {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-neon);
+  backdrop-filter: blur(12px);
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.board-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--text-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--text-cyan);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(0.9); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 15px var(--text-cyan); }
+  100% { transform: scale(0.9); opacity: 0.5; }
+}
+
+.board-title-group h2 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.provider-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.provider-badge .label {
+  color: var(--text-muted);
+}
+
+.provider-badge .value {
+  color: var(--text-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,240,255,0.15);
+}
+
+.board-summary {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #8fa0c0;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  background: rgba(9, 14, 26, 0.4);
+  border-radius: 6px;
+  border-left: 2px solid var(--text-cyan);
+}
+
+/* Boarding Pass Flight Cards Grid */
+.flight-tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Premium Boarding Pass card design */
+.boarding-pass {
+  background: rgba(13, 22, 41, 0.95);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: border-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.boarding-pass:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.airline-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.airline-icon {
+  color: var(--text-cyan);
+  font-size: 14px;
+}
+
+.airline-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  color: #fff;
+}
+
+.flight-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.ticket-class {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-cyan);
+  letter-spacing: 1px;
+}
+
+.ticket-body {
+  padding: 20px 18px;
+}
+
+.airport-code-zone {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.city-time {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.city-time.tar {
+  text-align: right;
+}
+
+.city-time .code {
+  font-family: var(--font-terminal);
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.city-time .time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-cyan);
+}
+
+.flight-duration-path {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+  position: relative;
+}
+
+.duration-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.radar-line {
+  width: 100%;
+  height: 2px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.radar-line-path {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  position: absolute;
+}
+
+.flight-tickets-grid .boarding-pass:hover .radar-line-path {
+  background: linear-gradient(90deg, var(--text-cyan), transparent);
+}
+
+.radar-line .dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  position: absolute;
+}
+.radar-line .dot.start { left: 0; }
+.radar-line .dot.end { right: 0; background: var(--text-cyan); box-shadow: 0 0 6px var(--text-cyan); }
+
+.stops-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-amber);
+  border: 1px solid rgba(255, 159, 28, 0.2);
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-top: 6px;
+  background: rgba(255, 159, 28, 0.05);
+}
+
+.stops-badge.nonstop {
+  color: var(--text-green);
+  border-color: rgba(16, 185, 129, 0.2);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* Ticket Stub Notched Divider */
+.ticket-divider {
+  display: flex;
+  align-items: center;
+  margin: 0 -18px 18px -18px;
+  position: relative;
+}
+
+.ticket-divider .notch {
+  width: 12px;
+  height: 12px;
+  background: var(--bg-dark);
+  border-radius: 50%;
+  position: absolute;
+  z-index: 12;
+}
+.ticket-divider .notch.left {
+  left: -6px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.ticket-divider .notch.right {
+  right: -6px;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+
+.dotted-line {
+  width: 100%;
+  height: 1px;
+  border-top: 1px dotted rgba(255, 255, 255, 0.08);
+}
+
+/* Ticket Footer */
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price-tag {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price-tag .curr {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.price-tag .amount {
+  font-family: var(--font-terminal);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-amber);
+  text-shadow: 0 0 10px rgba(255, 159, 28, 0.2);
+}
+
+.booking-zone {
+  display: flex;
+}
+
+.book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid var(--text-cyan);
+  border-radius: 6px;
+  color: var(--text-cyan);
+  font-family: var(--font-terminal);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+}
+
+.book-btn:hover {
+  background: var(--text-cyan);
+  color: var(--bg-dark);
+  box-shadow: 0 0 12px var(--text-cyan);
+}
+
+.book-btn.disabled {
+  border-color: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+/* Responsive Queries */
+@media (max-width: 960px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .flight-tickets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .terminal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .telemetry-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .route-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .route-divider {
+    height: auto;
+    padding-top: 0;
+    margin: 8px 0;
+  }
+
+  .route-divider .line {
+    width: 100%;
+    height: 1px;
+  }
+
+  .route-divider .plane-icon {
+    transform: rotate(180deg);
+    margin: 6px 0;
+  }
+
+  .params-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Telemetry Widget inside query panel */
+.terminal-telemetry-widget {
+  margin-top: 24px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.12);
+  padding-top: 20px;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.widget-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--text-amber);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--text-amber);
+  animation: pulse-glow-amber 2s infinite;
+}
+
+@keyframes pulse-glow-amber {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; box-shadow: 0 0 10px var(--text-amber); }
+}
+
+.widget-header h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.telemetry-card {
+  background: rgba(9, 14, 26, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.telemetry-card .label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.telemetry-card .val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
